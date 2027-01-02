@@ -65,7 +65,9 @@ Libell is a fully static, self-contained PWA on GitHub Pages:
   without checking out the PR's code; ADR 0023).
 - Dependabot watches npm packages and action pins weekly. All npm dependencies are
   build-time only; none ship to the client. Patch and minor updates merge themselves
-  once CI is green; a major version waits for a person (ADR 0023).
+  once CI is green; a major version waits for a person (ADR 0023). `overrides` in
+  `package.json` lifts a transitive package past a known vulnerability while its parent
+  still asks for the old version; remove an override once the parent has caught up.
 
 ## Supported versions
 
